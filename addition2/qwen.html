@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="marinara - Centre de tutorat premium à Alger pour collégiens et lycéens. Cours en présentiel en arabe, mathématiques, anglais, physique et management.">
+    <title>Marinara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+        #heyhey {
+            text-decoration: none;
+            color: white;
+        }
+
+        :root {
+            --navy: #0f172a;
+            --white: #ffffff;
+            --cyan: #00f5ff;
+            --violet: #a78bfa;
+            --violet-dark: #7c3aed;
+            --gray: #94a3b8;
+            --success: #10b981;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --transition: all 0.3s ease;
+            --border-radius-sm: 8px;
+            --border-radius-md: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-full: 9999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--navy);
+            color: var(--white);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(167, 139, 250, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 245, 255, 0.05) 0%, transparent 20%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.15rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--glass-bg);
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 0.8rem 1.75rem;
+            border-radius: var(--border-radius-full);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn:hover {
+            background: rgba(0, 245, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--violet-dark), var(--violet));
+            color: var(--white);
+            border: none;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--violet), var(--cyan));
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            margin-right: 2rem;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cyan);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .language-toggle {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .lang-flag {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .lang-flag.active {
+            border-color: var(--cyan);
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+        }
+
+        .lang-flag:hover:not(.active) {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 4rem;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.08) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--white) 0%, var(--cyan) 40%, var(--violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .subject-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cyan);
+            box-shadow: 0 15px 30px -10px rgba(0, 245, 255, 0.3);
+        }
+
+        .subject-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .subject-card.arabic .subject-icon { color: #f97316; }
+        .subject-card.math .subject-icon { color: #3b82f6; }
+        .subject-card.english .subject-icon { color: #10b981; }
+        .subject-card.physics .subject-icon { color: #8b5cf6; }
+        .subject-card.management .subject-icon { color: #ec4899; }
+
+        .subject-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin: 0.75rem 0;
+        }
+
+        .subject-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, var(--white), var(--violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .value-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-md);
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .value-card:hover {
+            border-color: var(--cyan);
+        }
+
+        .value-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            margin: 0.75rem 0;
+            color: var(--cyan);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--cyan), var(--violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .teacher-card {
+
+            height: 400px;
+
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cyan);
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.4);
+        }
+
+        .teacher-img {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--border-radius-full);
+            border: 3px solid var(--cyan);
+            object-fit: cover;
+            margin: 20px auto 1.5rem;
+            display: block;
+            background: linear-gradient(45deg, var(--cyan), var(--violet));
+        }
+
+        .teacher-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .teacher-name {
+            font-size: 1.45rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .teacher-subject {
+            color: var(--cyan);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(0, 245, 255, 0.1);
+            border-radius: var(--border-radius-full);
+            font-size: 0.9rem;
+        }
+
+        .teacher-credentials {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            margin: 3rem auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--glass-border);
+            transform: translateY(-50%);
+        }
+
+        .timeline-item {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 0 1rem;
+        }
+
+        .timeline-dot {
+            width: 45px;
+            height: 45px;
+            border-radius: var(--border-radius-full);
+            background: var(--navy);
+            border: 2px solid var(--cyan);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-family: 'Space Grotesk', sans-serif;
+            position: relative;
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+        }
+
+        .timeline-stage {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--cyan);
+        }
+
+        .timeline-desc {
+            color: var(--gray);
+            max-width: 220px;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 3rem;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(45deg, var(--violet), var(--cyan));
+            border-radius: var(--border-radius-lg);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: var(--border-radius-md);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-details h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--gray);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details a:hover {
+            color: var(--cyan);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .hours-day {
+            font-weight: 500;
+        }
+
+        .hours-time {
+            color: var(--gray);
+        }
+
+        footer {
+            background: rgba(7, 12, 20, 0.95);
+            padding: 3.5rem 0 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 35px;
+            height: 2.5px;
+            background: var(--cyan);
+            border-radius: var(--border-radius-full);
+        }
+
+        .footer-links {
+            list-style: none;
+            margin-top: 1.25rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 0.2rem 0;
+        }
+
+        .footer-links a:hover {
+            color: var(--cyan);
+            padding-left: 5px;
+        }
+
+        .footer-logo {
+            margin-bottom: 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-about p {
+            color: var(--gray);
+            margin-top: 1rem;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        [dir="rtl"] {
+            direction: rtl;
+            text-align: right;
+        }
+
+        [dir="rtl"] .nav-links {
+            margin-left: 2rem;
+            margin-right: 0;
+        }
+
+        [dir="rtl"] .nav-link::after {
+            right: 0;
+            left: auto;
+        }
+
+        [dir="rtl"] .hero-cta {
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        [dir="rtl"] .contact-item {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        [dir="rtl"] .contact-icon {
+            margin-left: 1.5rem;
+            margin-right: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .language-toggle {
+                margin-right: 1rem;
+            }
+            
+            .about-grid,
+            .contact-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .timeline {
+                flex-direction: column;
+                align-items: center;
+                gap: 2.5rem;
+            }
+            
+            .timeline::before {
+                width: 3px;
+                height: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 3.5rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            }
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .stat-number {
+                font-size: 2.3rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-toggle {
+                gap: 0.5rem;
+            }
+            
+            .lang-flag {
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="container">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">P</div>
+                <span id="heyhey">Marinara</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#subjects" class="nav-link">Matières</a></li>
+                <li><a href="#about" class="nav-link">À Propos</a></li>
+                <li><a href="#teachers" class="nav-link">Enseignants</a></li>
+                <li><a href="#journey" class="nav-link">Parcours</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="language-toggle">
+                <div class="lang-flag active" data-lang="fr">🇫🇷</div>
+                <div class="lang-flag" data-lang="ar">🇩🇿</div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 id="hero-title">Elevate Your Academic Journey</h1>
+                <p id="hero-subtitle">Premium tutoring for middle & high school students in Algiers. Master your subjects with expert guidance in a supportive learning environment.</p>
+                <div class="hero-cta">
+                    <a href="#subjects" class="btn btn-primary" id="explore-btn">Explore Subjects</a>
+                    <a href="#contact" class="btn" id="contact-btn">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+<br>
+    <section class="container" id="subjects">
+        <h2 class="section-title" id="subjects-title">Our Subjects</h2>
+        <p class="section-subtitle" id="subjects-subtitle">Comprehensive programs designed for academic excellence in core subjects</p>
+        
+        <div class="subjects-grid">
+            <div class="subject-card arabic">
+                <div class="subject-icon">📚</div>
+                <h3 class="subject-name" id="arabic-subject">Arabic</h3>
+                <p class="subject-desc" id="arabic-desc">Literature & Grammar Mastery</p>
+            </div>
+            <div class="subject-card math">
+                <div class="subject-icon">➗</div>
+                <h3 class="subject-name" id="math-subject">Math</h3>
+                <p class="subject-desc" id="math-desc">Algebra, Geometry, Calculus</p>
+            </div>
+            <div class="subject-card english">
+                <div class="subject-icon">🌍</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <h3 class="subject-name" id="english-subject">English</h3>
+                <p class="subject-desc" id="english-desc">Language & Communication</p>
+            </div>
+            <div class="subject-card physics">
+                <div class="subject-icon">⚛️</div>
+                <h3 class="subject-name" id="physics-subject">Physics</h3>
+                <p class="subject-desc" id="physics-desc">Science & Problem-Solving</p>
+            </div>
+            <div class="subject-card management">
+                <div class="subject-icon">💼</div>
+                <h3 class="subject-name" id="management-subject">Management</h3>
+                <p class="subject-desc" id="management-desc">Leadership & Business Basics</p>
+            </div>
+        </div>
+    </section>
+<br>
+    <section class="container" id="about">
+        <h2 class="section-title" id="about-title">Where Excellence Meets Innovation</h2>
+        <p class="section-subtitle" id="about-subtitle">11+ years shaping academic futures in Algiers with personalized attention</p>
+        
+        <div class="about-grid">
+            <div>
+                <h2 id="our-story">Our Story</h2>
+                <p id="story-p1">Founded in 2015, Marinara has redefined academic support for Algerian youth. We believe every student possesses unique potential waiting to be unlocked through tailored guidance and innovative teaching methodologies.</p>
+                <p id="story-p2">Our center in Sidi M'Hamed provides a sanctuary for focused learning, where cutting-edge pedagogical approaches meet compassionate mentorship. We don't just teach subjects—we cultivate critical thinkers and confident leaders.</p>
+                
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="subject-icon" style="color: var(--cyan); font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                        <h3 class="value-title" id="value1-title">Academic Excellence</h3>
+                        <p id="value1-desc">Rigorous curriculum aligned with national standards</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="subject-icon" style="color: var(--violet); font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
+                        <h3 class="value-title" id="value2-title">Personalized Attention</h3>
+                        <p id="value2-desc">Small group sessions (max 6 students)</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="subject-icon" style="color: var(--success); font-size: 2rem; margin-bottom: 0.5rem;">🚀</div>
+                        <h3 class="value-title" id="value3-title">Future-Ready Skills</h3>
+                        <p id="value3-desc">Critical thinking and problem-solving focus</p>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">11+</div>
+                        <div class="stat-label" id="stat1-label">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label" id="stat2-label">Students Mentored</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label" id="stat3-label">Success Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label" id="stat4-label">Core Subjects</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<br><br>
+    <section class="container" id="teachers" style="background: rgba(15, 23, 42, 0.7);">
+        <h2 class="section-title" id="teachers-title">Expert Educators</h2>
+        <p class="section-subtitle" id="teachers-subtitle">Our mentors combine academic expertise with genuine passion for student success</p>
+        
+        <div class="teachers-grid">
+            <div class="teacher-card">
+                <img src="https://picsum.photos/seed/teacher1/100/100" alt="Dr. Amine Benali" class="teacher-img">
+                <div class="teacher-content">
+                    <h3 class="teacher-name" id="teacher1-name">Dr. Amine Benali</h3>
+                    <div class="teacher-subject" id="teacher1-subject">Mathematics & Physics</div>
+                    <div class="teacher-credentials" id="teacher1-creds">PhD in Applied Mathematics, 12+ years experience</div>
+                    <p class="teacher-philosophy" id="teacher1-philosophy">"I transform abstract concepts into tangible understanding through real-world applications."</p>
+                </div>
+            </div>
+            
+            <div class="teacher-card">
+                <img src="https://picsum.photos/seed/teacher2/100/100" alt="Prof. Leila Khelifi" class="teacher-img">
+                <div class="teacher-content">
+                    <h3 class="teacher-name" id="teacher2-name">Prof. Leila Khelifi</h3>
+                    <div class="teacher-subject" id="teacher2-subject">Arabic Language & Literature</div>
+                    <div class="teacher-credentials" id="teacher2-creds">MA in Arabic Literature, Former University Professor</div>
+                    <p class="teacher-philosophy" id="teacher2-philosophy">"I ignite passion for our linguistic heritage while building critical analysis skills."</p>
+                </div>
+            </div>
+            
+            <div class="teacher-card">
+                <img src="https://picsum.photos/seed/teacher3/100/100" alt="Ms. Sarah Johnson" class="teacher-img">
+                <div class="teacher-content">
+                    <h3 class="teacher-name" id="teacher3-name">Ms. Sarah Johnson</h3>
+                    <div class="teacher-subject" id="teacher3-subject">English Language</div>
+                    <div class="teacher-credentials" id="teacher3-creds">CELTA Certified, 8+ years teaching in Algeria</div>
+                    <p class="teacher-philosophy" id="teacher3-philosophy">"I create immersive environments where students gain confidence through authentic communication."</p>
+                </div>
+            </div>
+            
+            <div class="teacher-card">
+                <img src="https://picsum.photos/seed/teacher4/100/100" alt="Mr. Karim Touati" class="teacher-img">
+                <div class="teacher-content">
+                    <h3 class="teacher-name" id="teacher4-name">Mr. Karim Touati</h3>
+                    <div class="teacher-subject" id="teacher4-subject">Business Management</div>
+                    <div class="teacher-credentials" id="teacher4-creds">MBA, Former Corporate Executive, 10+ years experience</div>
+                    <p class="teacher-philosophy" id="teacher4-philosophy">"I bridge classroom theory with real business challenges to develop future leaders."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<br><br>
+    <section class="container" id="journey">
+        <h2 class="section-title" id="journey-title">Your Path to Success</h2>
+        <p class="section-subtitle" id="journey-subtitle">A structured journey designed for measurable academic growth</p>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot">1</div>
+                <div class="timeline-stage" id="stage1">Assessment</div>
+                <p class="timeline-desc" id="desc1">Comprehensive evaluation to create your personalized learning roadmap</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot">2</div>
+                <div class="timeline-stage" id="stage2">Growth</div>
+                <p class="timeline-desc" id="desc2">Weekly sessions with progress tracking and adaptive teaching methods</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot">3</div>
+                <div class="timeline-stage" id="stage3">Achievement</div>
+                <p class="timeline-desc" id="desc3">Exam success, confidence boost, and lifelong learning skills</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="contact">
+        <h2 class="section-title" id="contact-title">Find Us in Sidi M'Hamed</h2>
+        <p class="section-subtitle" id="contact-subtitle">Visit our state-of-the-art learning center in the heart of Algiers</p>
+        
+        <div class="contact-grid">
+            <div class="map-placeholder">
+                <div style="font-size: 1.5rem; margin-bottom: 1rem;" id="map-address">📍 Rue Mohamed Zekkal, Sidi M'Hamed</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+....  <div id="map-city">16007, Algiers, Algeria</div>
+                <a href="https://maps.app.goo.gl/example" class="btn" style="background: var(--cyan); color: var(--navy); margin-top: 1.5rem; padding: 0.6rem 1.5rem;" id="map-btn">Open in Google Maps</a>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h3 id="address-title">Our Address</h3>
+                        <p id="address-line1">Rue Mohamed Zekkal, Sidi M'Hamed</p>
+                        <p id="address-line2">16007, Algiers, Algeria</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h3 id="contact-title2">Contact Us</h3>
+                        <a href="tel:+213555123456" id="phone-link">+213 555 123 456</a>
+                        <a href="mailto:contact@marinara-algerie.dz" id="email-link">contact@marinara-algerie.dz</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🕒</div>
+                    <div class="contact-details">
+                        <h3 id="hours-title">Opening Hours</h3>
+                        <div class="hours-grid">
+                            <div><span class="hours-day" id="sat-wed">Saturday - Wednesday</span><span class="hours-time" id="sat-wed-hours">9:00 AM - 8:00 PM</span></div>
+                            <div><span class="hours-day" id="thursday">Thursday</span><span class="hours-time" id="thursday-hours">9:00 AM - 2:00 PM</span></div>
+                            <div><span class="hours-day" id="friday">Friday</span><span class="hours-time" id="friday-hours">Closed</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <div class="footer-logo">
+                        <div class="logo-icon">P</div>
+                        <span>Marinara</span>
+                    </div>
+                    <p id="footer-about">Elevating academic potential through innovative tutoring and personalized mentorship for Algeria's future leaders.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 id="quick-links">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#subjects" id="link-subjects">Subjects Offered</a></li>
+                        <li><a href="#about" id="link-about">Our Methodology</a></li>
+                        <li><a href="#teachers" id="link-teachers">Expert Educators</a></li>
+                        <li><a href="#journey" id="link-journey">Student Journey</a></li>
+                        <li><a href="#contact" id="link-contact">Visit Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 id="programs-title">Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" id="program1">Middle School Support</a></li>
+                        <li><a href="#" id="program2">High School Preparation</a></li>
+                        <li><a href="#" id="program3">Baccalaureate Exam Focus</a></li>
+                        <li><a href="#" id="program4">University Entrance Prep</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 id="connect-title">Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://facebook.com/marinara" id="facebook-link">Facebook</a></li>
+                        <li><a href="https://instagram.com/marinara" id="instagram-link">Instagram</a></li>
+                        <li><a href="https://youtube.com/marinara" id="youtube-link">YouTube</a></li>
+                        <li><a href="https://linkedin.com/" id="linkedin-link">LinkedIn</a></li>
+                        <li><a href="https://wa.me/213555123456" id="whatsapp-link" style="display: inline-block; margin-top: 0.5rem; color: var(--cyan);">WhatsApp Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p id="copyright-text">&copy; 2026 Marinara Academic Center. All rights reserved.<br>Rue Mohamed Zekkal, Sidi M'Hamed 16007, Algiers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const translations = {
+                fr: {
+                    'hero-title': 'Elevate Your Academic Journey',
+                    'hero-subtitle': 'Premium tutoring for middle & high school students in Algiers. Master your subjects with expert guidance in a supportive learning environment.',
+                    'explore-btn': 'Explore Subjects',
+                    'contact-btn': 'Contact Us',
+                    'subjects-title': 'Our Subjects',
+                    'subjects-subtitle': 'Comprehensive programs designed for academic excellence in core subjects',
+                    'arabic-subject': 'Arabic',
+                    'arabic-desc': 'Literature & Grammar Mastery',
+                    'math-subject': 'Math',
+                    'math-desc': 'Algebra, Geometry, Calculus',
+                    'english-subject': 'English',
+                    'english-desc': 'Language & Communication',
+                    'physics-subject': 'Physics',
+                    'physics-desc': 'Science & Problem-Solving',
+                    'management-subject': 'Management',
+                    'management-desc': 'Leadership & Business Basics',
+                    'about-title': 'Where Excellence Meets Innovation',
+                    'about-subtitle': '11+ years shaping academic futures in Algiers with personalized attention',
+                    'our-story': 'Our Story',
+                    'story-p1': 'Founded in 2015,marinara  has redefined academic support for Algerian youth. We believe every student possesses unique potential waiting to be unlocked through tailored guidance and innovative teaching methodologies.',
+                    'story-p2': 'Our center in Sidi M\'Hamed provides a sanctuary for focused learning, where cutting-edge pedagogical approaches meet compassionate mentorship. We don\'t just teach subjects—we cultivate critical thinkers and confident leaders.',
+                    'value1-title': 'Academic Excellence',
+                    'value1-desc': 'Rigorous curriculum aligned with national standards',
+                    'value2-title': 'Personalized Attention',
+                    'value2-desc': 'Small group sessions (max 6 students)',
+                    'value3-title': 'Future-Ready Skills',
+                    'value3-desc': 'Critical thinking and problem-solving focus',
+                    'stat1-label': 'Years Experience',
+                    'stat2-label': 'Students Mentored',
+                    'stat3-label': 'Success Rate',
+                    'stat4-label': 'Core Subjects',
+                    'center-desc': 'Our modern learning center in Sidi M\'Hamed provides an inspiring environment for academic growth',
+                    'teachers-title': 'Expert Educators',
+                    'teachers-subtitle': 'Our mentors combine academic expertise with genuine passion for student success',
+                    'teacher1-name': 'Dr. Amine Benali',
+                    'teacher1-subject': 'Mathematics & Physics',
+                    'teacher1-creds': 'PhD in Applied Mathematics, 12+ years experience',
+                    'teacher1-philosophy': '"I transform abstract concepts into tangible understanding through real-world applications."',
+                    'teacher2-name': 'Prof. Leila Khelifi',
+                    'teacher2-subject': 'Arabic Language & Literature',
+                    'teacher2-creds': 'MA in Arabic Literature, Former University Professor',
+                    'teacher2-philosophy': '"I ignite passion for our linguistic heritage while building critical analysis skills."',
+                    'teacher3-name': 'Ms. Sarah Johnson',
+                    'teacher3-subject': 'English Language',
+                    'teacher3-creds': 'CELTA Certified, 8+ years teaching in Algeria',
+                    'teacher3-philosophy': '"I create immersive environments where students gain confidence through authentic communication."',
+                    'teacher4-name': 'Mr. Karim Touati',
+                    'teacher4-subject': 'Business Management',
+                    'teacher4-creds': 'MBA, Former Corporate Executive, 10+ years experience',
+                    'teacher4-philosophy': '"I bridge classroom theory with real business challenges to develop future leaders."',
+                    'journey-title': 'Your Path to Success',
+                    'journey-subtitle': 'A structured journey designed for measurable academic growth',
+                    'stage1': 'Assessment',
+                    'desc1': 'Comprehensive evaluation to create your personalized learning roadmap',
+                    'stage2': 'Growth',
+                    'desc2': 'Weekly sessions with progress tracking and adaptive teaching methods',
+                    'stage3': 'Achievement',
+                    'desc3': 'Exam success, confidence boost, and lifelong learning skills',
+                    'contact-title': 'Find Us in Sidi M\'Hamed',
+                    'contact-subtitle': 'Visit our state-of-the-art learning center in the heart of Algiers',
+                    'map-address': '📍 Rue Mohamed Zekkal, Sidi M\'Hamed',
+                    'map-city': '16007, Algiers, Algeria',
+                    'map-btn': 'Open in Google Maps',
+                    'address-title': 'Our Address',
+                    'address-line1': 'Rue Mohamed Zekkal, Sidi M\'Hamed',
+                    'address-line2': '16007, Algiers, Algeria',
+                    'contact-title2': 'Contact Us',
+                    'phone-link': '+213 555 123 456',
+                    'email-link': 'contact@marinara-algerie.dz',
+                    'hours-title': 'Opening Hours',
+                    'sat-wed': 'Saturday - Wednesday',
+                    'sat-wed-hours': '9:00 AM - 8:00 PM',
+                    'thursday': 'Thursday',
+                    'thursday-hours': '9:00 AM - 2:00 PM',
+                    'friday': 'Friday',
+                    'friday-hours': 'Closed',
+                    'footer-about': 'Elevating academic potential through innovative tutoring and personalized mentorship for Algeria\'s future leaders.',
+                    'quick-links': 'Quick Links',
+                    'link-subjects': 'Subjects Offered',
+                    'link-about': 'Our Methodology',
+                    'link-teachers': 'Expert Educators',
+                    'link-journey': 'Student Journey',
+                    'link-contact': 'Visit Us',
+                    'programs-title': 'Programs',
+                    'program1': 'Middle School Support',
+                    'program2': 'High School Preparation',
+                    'program3': 'Baccalaureate Exam Focus',
+                    'program4': 'University Entrance Prep',
+                    'connect-title': 'Contact',
+                    'facebook-link': 'Facebook',
+                    'instagram-link': 'Instagram',
+                    'youtube-link': 'YouTube',
+                    'linkedin-link': 'LinkedIn',
+                    'whatsapp-link': 'WhatsApp Support',
+                    'copyright-text': '&copy; 2026 marinara Academic Center. All rights reserved.<br>Rue Mohamed Zekkal, Sidi M\'Hamed 16007, Algiers'
+                },
+
+
+
+ ar: {
+                    'hero-title': 'ارتقِ بمسيرتك الأكاديمية',
+                    'hero-subtitle': 'دروس خصوصية مميزة للطلاب في المرحلة المتوسطة والثانوية في الجزائر العاصمة. أتقن موادك بمساعدة خبراء في بيئة تعليمية داعمة.',
+                    'explore-btn': 'استكشف المواد',
+                    'contact-btn': 'اتصل بنا',
+                    'subjects-title': 'موادنا الدراسية',
+                    'subjects-subtitle': 'برامج شاملة مصممة للتميز الأكاديمي في المواد الأساسية',
+                    'arabic-subject': 'العربية',
+                    'arabic-desc': 'إتقان الأدب والقواعد',
+                    'math-subject': 'الرياضيات',
+                    'math-desc': 'الجبر، الهندسة، التفاضل والتكامل',
+                    'english-subject': 'الإنجليزية',
+                    'english-desc': 'اللغة والتواصل',
+                    'physics-subject': 'الفيزياء',
+                    'physics-desc': 'العلوم وحل المشكلات',
+                    'management-subject': 'الإدارة',
+                    'management-desc': 'القيادة وأساسيات الأعمال',
+                    'about-title': 'حيث يلتقي التميز بالابتكار',
+                    'about-subtitle': 'أكثر من 11 عامًا في تشكيل المستقبل الأكاديمي في الجزائر بتوجيه شخصي',
+                    'our-story': 'قصتنا',
+                    'story-p1': 'تأسس بانوراما في عام 2015، وأعاد تعريف الدعم الأكاديمي للشباب الجزائري. نحن نؤمن بأن كل طالب يمتلك إمكانات فريدة تنتظر أن تُكشف من خلال التوجيه المخصص والمنهجيات التعليمية المبتكرة.',
+                    'story-p2': 'يقدم مركزنا في سيدي امحمد ملاذًا للتعلم المركّز، حيث تلتقي المقاربات التربوية المتطورة مع التوجيه العاطفي. نحن لا نعلّم المواد فحسب - بل نزرع المفكرين النقديين والقادة الواثقين.',
+                    'value1-title': 'التميز الأكاديمي',
+                    'value1-desc': 'منهج صارم يتماشى مع المعايير الوطنية',
+                    'value2-title': 'اهتمام شخصي',
+                    'value2-desc': 'جلسات مجموعات صغيرة (6 طلاب كحد أقصى)',
+                    'value3-title': 'مهارات المستقبل',
+                    'value3-desc': 'التركيز على التفكير النقدي وحل المشكلات',
+                    'stat1-label': 'سنوات الخبرة',
+                    'stat2-label': 'الطلاب الموجهين',
+                    'stat3-label': 'معدل النجاح',
+                    'stat4-label': 'المواد الأساسية',
+                    'center-desc': 'يقدم مركز التعلم الحديث لدينا في سيدي امحمد بيئة ملهمة للنمو الأكاديمي',
+                    'teachers-title': 'معلمون خبراء',
+                    'teachers-subtitle': 'يجمع مرشدونا بين الخبرة الأكاديمية والشغف الحقيقي لنجاح الطلاب',
+                    'teacher1-name': 'د. أمين بن علي',
+                    'teacher1-subject': 'الرياضيات والفيزياء',
+                    'teacher1-creds': 'دكتوراه في الرياضيات التطبيقية، 12+ عامًا من الخبرة',
+                    'teacher1-philosophy': '"أحوّل المفاهيم المجردة إلى فهم ملموس من خلال التطبيقات الواقعية."',
+                    'teacher2-name': 'أ. ليلى خليفي',
+                    'teacher2-subject': 'اللغة العربية والأدب',
+                    'teacher2-creds': 'ماجستير في الأدب العربي، أستاذة جامعية سابقة',
+                    'teacher2-philosophy': '"ألهب الشغف لإرثنا اللغوي مع بناء مهارات التحليل النقدي."',
+                    'teacher3-name': 'الآنسة سارة جونسون',
+                    'teacher3-subject': 'اللغة الإنجليزية',
+                    'teacher3-creds': 'معتمدة CELTA، 8+ سنوات تدريس في الجزائر',
+                    'teacher3-philosophy': '"أخلق بيئات غامرة يكتسب فيها الطلاب الثقة من خلال التواصل الأصيل."',
+                    'teacher4-name': 'السيد كريم طوطي',
+                    'teacher4-subject': 'إدارة الأعمال',
+                    'teacher4-creds': 'ماجستير في إدارة الأعمال، تنفيذي سابق، 10+ سنوات خبرة',
+                    'teacher4-philosophy': '"أربط النظرية الصفية بالتحديات التجارية الحقيقية لتطوير القادة المستقبليين."',
+                    'journey-title': 'مسارك نحو النجاح',
+                    'journey-subtitle': 'رحلة منظمة مصممة للنمو الأكاديمي القابل للقياس',
+                    'stage1': 'التقييم',
+                    'desc1': 'تقييم شامل لإنشاء خارطة طريق التعلم الشخصية الخاصة بك',
+                    'stage2': 'النمو',
+                    'desc2': 'جلسات أسبوعية مع تتبع التقدم ومناهج تعليمية تكيفية',
+                    'stage3': 'الإنجاز',
+                    'desc3': 'نجاح في الامتحانات وزيادة الثقة ومهارات التعلم مدى الحياة',
+                    'contact-title': 'ابحث عنا في سيدي امحمد',
+                    'contact-subtitle': 'زر مركز التعلم الحديث لدينا في قلب الجزائر العاصمة',
+                    'map-address': '📍 rue Mohamed Zekkal، سيدي امحمد',
+                    'map-city': '16007، الجزائر العاصمة، الجزائر',
+                    'map-btn': 'افتح في خرائط جوجل',
+                    'address-title': 'عنواننا',
+                    'address-line1': 'rue Mohamed Zekkal، سيدي امحمد',
+                    'address-line2': '16007، الجزائر العاصمة، الجزائر',
+                    'contact-title2': 'اتصل بنا',
+                    'phone-link': '+213 555 123 456',
+                    'email-link': 'contact@marinara-algerie.dz',
+                    'hours-title': 'ساعات العمل',
+                    'sat-wed': 'السبت - الأربعاء',
+                    'sat-wed-hours': '9:00 صباحًا - 8:00 مساءً',
+                    'thursday': 'الخميس',
+                    'thursday-hours': '9:00 صباحًا - 2:00 مساءً',
+                    'friday': 'الجمعة',
+                    'friday-hours': 'مغلق',
+                    'footer-about': ' nâng cao tiềm năng học tập thông qua gia sư đổi mới và hướng dẫn cá nhân hóa cho các nhà lãnh đạo tương lai của Algeria.',
+                    'quick-links': 'روابط سريعة',
+                    'link-subjects': 'المواد المقدمة',
+                    'link-about': 'منهجيتنا',
+                    'link-teachers': 'المعلمون الخبراء',
+                    'link-journey': 'رحلة الطالب',
+                    'link-contact': 'زرنا',
+                    'programs-title': 'البرامج',
+                    'program1': 'دعم المرحلة المتوسطة',
+                    'program2': 'تحضير المرحلة الثانوية',
+                    'program3': 'تركيز امتحان الباكالوريا',
+                    'program4': 'تحضير دخول الجامعة',
+                    'connect-title': 'اتصل',
+                    'facebook-link': 'فيسبوك',
+                    'instagram-link': 'إنستغرام',
+                    'youtube-link': 'يوتيوب',
+                    'linkedin-link': 'لينكدإن',
+                    'whatsapp-link': 'دعم واتساب',
+                    'copyright-text': '&copy; 2026 مركز بانوراما الأكاديمي. جميع الحقوق محفوظة.<br>rue Mohamed Zekkal، سيدي امحمد 16007، الجزائر العاصمة'
+                },
+
+en: {
+                    'hero-title': 'Elevate Your Academic Journey',
+                    'hero-subtitle': 'Premium tutoring for middle & high school students in Algiers. Master your subjects with expert guidance in a supportive learning environment.',
+                    'explore-btn': 'Explore Subjects',
+                    'contact-btn': 'Contact Us',
+                    'subjects-title': 'Our Subjects',
+                    'subjects-subtitle': 'Comprehensive programs designed for academic excellence in core subjects',
+                    'arabic-subject': 'Arabic',
+                    'arabic-desc': 'Literature & Grammar Mastery',
+                    'math-subject': 'Math',
+                    'math-desc': 'Algebra, Geometry, Calculus',
+                    'english-subject': 'English',
+                    'english-desc': 'Language & Communication',
+                    'physics-subject': 'Physics',
+                    'physics-desc': 'Science & Problem-Solving',
+                    'management-subject': 'Management',
+                    'management-desc': 'Leadership & Business Basics',
+                    'about-title': 'Where Excellence Meets Innovation',
+                    'about-subtitle': '11+ years shaping academic futures in Algiers with personalized attention',
+                    'our-story': 'Our Story',
+                    'story-p1': 'Founded in 2015, marinara has redefined academic support for Algerian youth. We believe every student possesses unique potential waiting to be unlocked through tailored guidance and innovative teaching methodologies.',
+                    'story-p2': 'Our center in Sidi M\'Hamed provides a sanctuary for focused learning, where cutting-edge pedagogical approaches meet compassionate mentorship. We don\'t just teach subjects—we cultivate critical thinkers and confident leaders.',
+                    'value1-title': 'Academic Excellence',
+                    'value1-desc': 'Rigorous curriculum aligned with national standards',
+                    'value2-title': 'Personalized Attention',
+                    'value2-desc': 'Small group sessions (max 6 students)',
+                    'value3-title': 'Future-Ready Skills',
+                    'value3-desc': 'Critical thinking and problem-solving focus',
+                    'stat1-label': 'Years Experience',
+                    'stat2-label': 'Students Mentored',
+                    'stat3-label': 'Success Rate',
+                    'stat4-label': 'Core Subjects',
+                    'center-desc': 'Our modern learning center in Sidi M\'Hamed provides an inspiring environment for academic growth',
+                    'teachers-title': 'Expert Educators',
+                    'teachers-subtitle': 'Our mentors combine academic expertise with genuine passion for student success',
+                    'teacher1-name': 'Dr. Amine Benali',
+                    'teacher1-subject': 'Mathematics & Physics',
+                    'teacher1-creds': 'PhD in Applied Mathematics, 12+ years experience',
+                    'teacher1-philosophy': '"I transform abstract concepts into tangible understanding through real-world applications."',
+                    'teacher2-name': 'Prof. Leila Khelifi',
+                    'teacher2-subject': 'Arabic Language & Literature',
+                    'teacher2-creds': 'MA in Arabic Literature, Former University Professor',
+                    'teacher2-philosophy': '"I ignite passion for our linguistic heritage while building critical analysis skills."',
+                    'teacher3-name': 'Ms. Sarah Johnson',
+                    'teacher3-subject': 'English Language',
+                    'teacher3-creds': 'CELTA Certified, 8+ years teaching in Algeria',
+                    'teacher3-philosophy': '"I create immersive environments where students gain confidence through authentic communication."',
+                    'teacher4-name': 'Mr. Karim Touati',
+                    'teacher4-subject': 'Business Management',
+                    'teacher4-creds': 'MBA, Former Corporate Executive, 10+ years experience',
+                    'teacher4-philosophy': '"I bridge classroom theory with real business challenges to develop future leaders."',
+                    'journey-title': 'Your Path to Success',
+                    'journey-subtitle': 'A structured journey designed for measurable academic growth',
+                    'stage1': 'Assessment',
+                    'desc1': 'Comprehensive evaluation to create your personalized learning roadmap',
+                    'stage2': 'Growth',
+                    'desc2': 'Weekly sessions with progress tracking and adaptive teaching methods',
+                    'stage3': 'Achievement',
+                    'desc3': 'Exam success, confidence boost, and lifelong learning skills',
+                    'contact-title': 'Find Us in Sidi M\'Hamed',
+                    'contact-subtitle': 'Visit our state-of-the-art learning center in the heart of Algiers',
+                    'map-address': '📍 Rue Mohamed Zekkal, Sidi M\'Hamed',
+                    'map-city': '16007, Algiers, Algeria',
+                    'map-btn': 'Open in Google Maps',
+                    'address-title': 'Our Address',
+                    'address-line1': 'Rue Mohamed Zekkal, Sidi M\'Hamed',
+                    'address-line2': '16007, Algiers, Algeria',
+                    'contact-title2': 'Contact Us',
+                    'phone-link': '+213 555 123 456',
+                    'email-link': 'contact@marinara-algerie.dz',
+                    'hours-title': 'Opening Hours',
+                    'sat-wed': 'Saturday - Wednesday',
+                    'sat-wed-hours': '9:00 AM - 8:00 PM',
+                    'thursday': 'Thursday',
+                    'thursday-hours': '9:00 AM - 2:00 PM',
+                    'friday': 'Friday',
+                    'friday-hours': 'Closed',
+                    'footer-about': 'Elevating academic potential through innovative tutoring and personalized mentorship for Algeria\'s future leaders.',
+                    'quick-links': 'Quick Links',
+                    'link-subjects': 'Subjects Offered',
+                    'link-about': 'Our Methodology',
+                    'link-teachers': 'Expert Educators',
+                    'link-journey': 'Student Journey',
+                    'link-contact': 'Visit Us',
+                    'programs-title': 'Programs',
+                    'program1': 'Middle School Support',
+                    'program2': 'High School Preparation',
+                    'program3': 'Baccalaureate Exam Focus',
+                    'program4': 'University Entrance Prep',
+                    'connect-title': 'Contact',
+                    'facebook-link': 'Facebook',
+                    'instagram-link': 'Instagram',
+                    'youtube-link': 'YouTube',
+                    'linkedin-link': 'LinkedIn',
+                    'whatsapp-link': 'WhatsApp Support',
+                    'copyright-text': '&copy; 2026 marinara Academic Center. All rights reserved.<br>Rue Mohamed Zekkal, Sidi M\'Hamed 16007, Algiers'
+                }
+            };
+
+            const langFlags = document.querySelectorAll('.lang-flag');
+            let currentLang = 'fr';
+
+            const setLanguage = (lang) => {
+                currentLang = lang;
+                document.documentElement.lang = lang;
+                document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+                
+                Object.keys(translations[lang]).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        if (element.tagName === 'A' && element.hasAttribute('href')) {
+                            if (key === 'phone-link') {
+                                element.href = 'tel:+213555123456';
+                            } else if (key === 'email-link') {
+                                element.href = 'mailto:contact@marinara-algerie.dz';
+                            } else if (key === 'map-btn') {
+                                element.href = 'https://maps.app.goo.gl/example';
+                            } else if (key.includes('link-') || key.includes('-link') && key !== 'whatsapp-link') {
+                                // Keep existing href for navigation links
+                            }
+                        }
+                        element.innerHTML = translations[lang][key];
+                    }
+                });
+                
+                langFlags.forEach(flag => {
+                    flag.classList.toggle('active', flag.dataset.lang === lang);
+                });
+            };
+
+            langFlags.forEach(flag => {
+                flag.addEventListener('click', () => {
+                    setLanguage(flag.dataset.lang);
+                });
+            });
+
+            setLanguage(currentLang);
+        });
+    </script>
+</body>
+</html>
